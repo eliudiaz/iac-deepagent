@@ -1,5 +1,5 @@
 # Checkov/OPA-style policy pack for the sample stacks.
-# Rules run against stack.yaml resources and, when present, Terraform files.
+# Rules run against stack.yaml resources, Terraform files, and plan JSON.
 version: 1
 fail_on:
   - critical
@@ -33,3 +33,31 @@ rules:
     title: Public object storage is forbidden
     severity: high
     description: Buckets cannot set acl=public-read or public-read-write.
+  - id: CKV_IAC_008
+    title: IAM policies must not use wildcard actions or resources
+    severity: critical
+    description: IAM statements cannot grant Action=* or Resource=*.
+  - id: CKV_IAC_009
+    title: Databases must not be publicly exposed
+    severity: critical
+    description: Database ports 3306, 5432, and 6379 cannot accept 0.0.0.0/0 or ::/0, and databases cannot set publicly_accessible=true.
+  - id: CKV_IAC_010
+    title: Object storage must enable versioning, encryption, and logging
+    severity: high
+    description: Buckets must enable versioning, server-side encryption, and access logging.
+  - id: CKV_IAC_011
+    title: Plaintext secrets are forbidden in IaC
+    severity: critical
+    description: Variables and resource attributes cannot embed passwords, tokens, or cloud secret keys.
+  - id: CKV_IAC_012
+    title: Production stateful resources require deletion protection
+    severity: high
+    description: Production databases, volumes, and buckets must set deletion_protection=true.
+  - id: CKV_IAC_013
+    title: Wildcard security-group rules on critical ports are forbidden
+    severity: high
+    description: Ingress or egress cannot open critical ports, or all ports, to 0.0.0.0/0 or ::/0.
+  - id: CKV_IAC_014
+    title: Unexpected destructive or drift actions in plan JSON
+    severity: high
+    description: Plan JSON cannot contain delete/replace actions or resource drift unless the plan is an approved destroy.

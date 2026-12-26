@@ -52,6 +52,9 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.6",
 ]
+evals = [
+  "litellm>=1.40",
+]
 
 [project.scripts]
 iac-deepagent = "iac_deepagent.cli:app"
@@ -69,7 +72,7 @@ iac_deepagent = ["py.typed"]
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers"
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 filterwarnings = [
   "ignore::DeprecationWarning",
 ]
@@ -81,7 +84,7 @@ branch = true
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "scripts", "evals"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

@@ -16,10 +16,31 @@ resources:
   - type: bucket
     name: artifacts
     encrypted: false
+    versioning: false
+    logging: false
     acl: public-read
     tags:
       owner: platform
       environment: demo
+      project: iac-deepagent
+  - type: iam_policy
+    name: admin
+    actions: "*"
+    resources: "*"
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: database
+    name: primary
+    engine: postgres
+    publicly_accessible: true
+    encrypted: false
+    deletion_protection: false
+    password: "SuperSecret123"
+    tags:
+      owner: platform
+      environment: production
       project: iac-deepagent
 outputs:
   app_url: http://127.0.0.1:8080

@@ -22,6 +22,11 @@ resources:
         cidr: 0.0.0.0/0
       - port: 6443
         cidr: 0.0.0.0/0
+      - port: 5432
+        cidr: 0.0.0.0/0
+      - port: 0
+        protocol: "-1"
+        cidr: 0.0.0.0/0
     tags:
       owner: platform
       environment: demo

@@ -1,0 +1,72 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_vpc.demo",
+          "type": "aws_vpc",
+          "name": "demo",
+          "values": {
+            "cidr_block": "10.42.0.0/16",
+            "tags": {
+              "owner": "platform",
+              "environment": "demo",
+              "project": "iac-deepagent"
+            }
+          }
+        },
+        {
+          "address": "aws_security_group.cluster",
+          "type": "aws_security_group",
+          "name": "cluster",
+          "values": {
+            "ingress": [
+              {"from_port": 443, "to_port": 443, "protocol": "tcp", "cidr_blocks": ["10.42.0.0/16"]},
+              {"from_port": 22, "to_port": 22, "protocol": "tcp", "cidr_blocks": ["10.42.0.0/16"]}
+            ],
+            "egress": [
+              {"from_port": 443, "to_port": 443, "protocol": "tcp", "cidr_blocks": ["10.42.0.0/16"]}
+            ],
+            "tags": {
+              "owner": "platform",
+              "environment": "demo",
+              "project": "iac-deepagent"
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket.artifacts",
+          "type": "aws_s3_bucket",
+          "name": "artifacts",
+          "values": {
+            "acl": "private",
+            "encrypted": true,
+            "versioning": true,
+            "logging": true,
+            "tags": {
+              "owner": "platform",
+              "environment": "demo",
+              "project": "iac-deepagent"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_vpc.demo",
+      "type": "aws_vpc",
+      "name": "demo",
+      "change": {"actions": ["create"], "after": {"cidr_block": "10.42.0.0/16"}}
+    },
+    {
+      "address": "aws_s3_bucket.artifacts",
+      "type": "aws_s3_bucket",
+      "name": "artifacts",
+      "change": {"actions": ["create"], "after": {"acl": "private"}}
+    }
+  ]
+}

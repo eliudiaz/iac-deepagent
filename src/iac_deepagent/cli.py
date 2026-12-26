@@ -12,6 +12,8 @@ from rich.table import Table
 
 from iac_deepagent.config import Settings
 from iac_deepagent.paths import default_work_dir, find_project_root
+from iac_deepagent.policy.engine import PolicyEngine
+from iac_deepagent.policy.report import render
 from iac_deepagent.runtime import DeepAgentRuntime, RunOutcome
 
 app = typer.Typer(
@@ -215,6 +217,21 @@ def list_runs(
             record["updated_at"],
         )
     console.print(table)
+
+
+@app.command()
+def policy(
+    target: Path = typer.Argument(..., help="Directory, stack.yaml, .tf file, or plan JSON."),
+    format: str = typer.Option("text", "--format", help="text, json, or sarif"),
+    rules: Path | None = typer.Option(None, "--rules", help="Optional rules.yaml path."),
+) -> None:
+    """Evaluate IaC policy against stacks, Terraform, or plan JSON."""
+    root = find_project_root()
+    engine = PolicyEngine(rules or (root / "policies" / "rules.yaml"))
+    result = engine.review_target(target)
+    console.print(render(result, format))
+    if not result.passed:
+        raise typer.Exit(code=2)
 
 
 @app.command()

@@ -23,6 +23,8 @@ resources:
   - type: bucket
     name: artifacts
     encrypted: true
+    versioning: true
+    logging: true
     acl: private
     tags:
       owner: platform

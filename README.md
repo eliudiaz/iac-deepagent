@@ -28,7 +28,7 @@ The numbered flows below match `docs/diagrams/architecture.svg`.
 
 | Flow | What happens | Implementation |
 | --- | --- | --- |
-| 1 | Operator invokes the CLI | `src/iac_deepagent/cli.py` — `run`, `resume`, `status`, `list`, `demo` |
+| 1 | Operator invokes the CLI | `src/iac_deepagent/cli.py` — `run`, `resume`, `status`, `list`, `policy`, `demo` |
 | 2 | CLI builds `DeepAgentRuntime` | `src/iac_deepagent/runtime.py`, `config.py`, `checkpoint.py` |
 | 3 | `plan` builds the staged DAG | `nodes/plan.py`, `agents/planner.py`, `agents/stack_agent.py` |
 | 4 | `policy_review` fails closed | `nodes/policy_review.py`, `policy/engine.py`, `policies/rules.yaml` |
@@ -56,7 +56,7 @@ START → plan → policy_review → human_approval → staged_apply → verify 
 ```
 
 - `plan` calls `DeepPlanner.plan()` and stores `order`, `stages`, `reasoning`, and `summary`.
-- `policy_review` evaluates `stack.yaml` resources and `*.tf` files. High and critical findings set status `policy_blocked` and end the graph.
+- `policy_review` evaluates `stack.yaml` resources, `*.tf` files, and any `terraform show -json` / `tofu show -json` plan documents. High and critical findings set status `policy_blocked` and end the graph.
 - `human_approval` writes `awaiting_approval`, then calls `interrupt()` with the run ID, plan summary, stack order, and policy result. `--auto-approve` records `actor=auto` and skips the interrupt.
 - `staged_apply` applies `network`, then `cluster`, then `app`. Finished stacks are skipped via `apply_ledger`. `--crash-after <stack>` raises `SimulatedCrash` once, after that stack is ledgered.
 - `verify` checks outputs and upstream dependencies. `--fail-verify <stack>` injects a failure. Success sets `succeeded`. Failure routes to `rollback`.
@@ -64,7 +64,7 @@ START → plan → policy_review → human_approval → staged_apply → verify 
 
 ### Policy and approval gate
 
-`policies/rules.yaml` defines seven Checkov/OPA-style rules. The local engine does not invoke the Checkov or OPA binaries.
+`policies/rules.yaml` defines fourteen Checkov/OPA-style rules. The local engine does not invoke the Checkov or OPA binaries. `iac-deepagent policy <target> --format text|json|sarif` evaluates a directory, `stack.yaml`, `.tf` file, or plan JSON and exits `2` when high or critical findings exist.
 
 | Rule | Severity | Check |
 | --- | --- | --- |
@@ -75,8 +75,15 @@ START → plan → policy_review → human_approval → staged_apply → verify 
 | `CKV_IAC_005` | high | VPC and subnet CIDRs must be RFC1918 |
 | `CKV_IAC_006` | critical | Kubernetes API (`6443`) must not be public |
 | `CKV_IAC_007` | high | Bucket ACL cannot be `public-read` or `public-read-write` |
+| `CKV_IAC_008` | critical | IAM policies cannot grant `Action=*` or `Resource=*` |
+| `CKV_IAC_009` | critical | Database ports `3306`/`5432`/`6379` cannot be public; databases cannot set `publicly_accessible` |
+| `CKV_IAC_010` | high | Buckets must enable versioning, server-side encryption, and logging |
+| `CKV_IAC_011` | critical | IaC variables cannot embed plaintext passwords, tokens, or secret keys |
+| `CKV_IAC_012` | high | Production stateful resources must set `deletion_protection: true` |
+| `CKV_IAC_013` | high | Wildcard ingress or egress on critical ports is forbidden |
+| `CKV_IAC_014` | high | Plan JSON cannot contain unexpected delete/replace actions or resource drift |
 
-`fixtures/passing` mirrors the default stacks. `fixtures/failing` is intentionally non-compliant. `--policy-fixture failing` loads `fixtures/failing`.
+`fixtures/passing` mirrors the default stacks and includes a create-only `plan.json`. `fixtures/failing` is intentionally non-compliant and includes a destructive plan document. `--policy-fixture failing` loads `fixtures/failing`.
 
 ### Execution plane
 
@@ -161,7 +168,7 @@ This repository is a local reference implementation of the six Well-Architected 
 | Cost Optimization | Default simulator and `--dry-run` avoid cloud APIs and spend; Terraform path uses local providers only |
 | Sustainability | Local simulation and dry-run avoid idle clusters and cloud resources during review and CI |
 
-**Operational Excellence.** Operators address a run by ID. `history` records completed nodes. `.github/workflows/ci.yml` installs the package, runs `pytest --cov=iac_deepagent`, executes an auto-approved dry-run, and resumes an interrupted dry-run on Python 3.11 and 3.12.
+**Operational Excellence.** Operators address a run by ID. `history` records completed nodes. `.github/workflows/ci.yml` runs unit and policy tests on Python 3.11 and 3.12, lints the Agensi skill zip, and executes LiteLLM mock skill evals.
 
 **Security.** `policy_review` runs before `human_approval`. The default stacks keep SSH and the Kubernetes API on `10.42.0.0/16`. The repository contains sample infrastructure and synthetic demo data only.
 
@@ -219,6 +226,7 @@ iac-deepagent demo
 | `iac-deepagent resume <run-id>` | Continue a crashed or unfinished run |
 | `iac-deepagent status <run-id>` | Show checkpointed state; add `--json` for machine output |
 | `iac-deepagent list` | List cataloged runs |
+| `iac-deepagent policy <target>` | Evaluate stacks, Terraform, or plan JSON. `--format text\|json\|sarif`. Exit `2` on high/critical findings |
 | `iac-deepagent demo` | Dry-run with auto-approval |
 
 `run` flags: `--dry-run`, `--auto-approve`, `--runner simulate|terraform`, `--policy-fixture passing|failing`, `--fail-verify <stack>`, `--crash-after <stack>`, `--run-id <id>`, `--work-dir <path>`, `--stacks-dir <path>`, `--trace/--no-trace`, `--checkpoint-backend sqlite|postgres`.
@@ -250,17 +258,18 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
-The suite contains 16 tests:
+The suite covers planner, policy, graph, interrupt, rollback, telemetry, CLI, and skill-package checks:
 
 | File | Coverage |
 | --- | --- |
 | `tests/test_planner_and_registry.py` | DAG order `network`, `cluster`, `app`; subagent stage assignment |
-| `tests/test_policy.py` | Passing fixtures, failing fixtures, graph stop on policy failure |
+| `tests/test_policy.py` | 14-rule pack, plan JSON fixtures, SARIF 2.1.0, CLI policy exit codes |
 | `tests/test_graph_transitions.py` | Happy-path `history`; reject skips apply |
 | `tests/test_interrupt_resume.py` | Interrupt payload, resume after approval, status from a new runtime, crash resume |
 | `tests/test_rollback.py` | Verify-failure rollback; successful apply writes local state |
 | `tests/test_checkpoint_and_telemetry.py` | SQLite checkpoint persistence; required span names |
 | `tests/test_cli.py` | CLI dry-run auto-approve; CLI interrupt and resume |
+| `tests/test_skill_package.py` | Agensi zip lint; isolated standalone checker smoke tests |
 
 ## Repository layout
 
@@ -269,9 +278,12 @@ The suite contains 16 tests:
 ├── .github/workflows/ci.yml
 ├── docs/adr/                      Architecture decision records
 ├── docs/diagrams/                 architecture.svg, state-and-recovery.svg
-├── fixtures/passing/              Compliant policy fixtures
-├── fixtures/failing/              Non-compliant policy fixtures
-├── policies/rules.yaml            CKV_IAC_001–007
+├── evals/                         LiteLLM skill evaluation harness
+├── fixtures/passing/              Compliant policy fixtures and plan.json
+├── fixtures/failing/              Non-compliant policy fixtures and plan.json
+├── policies/rules.yaml            CKV_IAC_001–014
+├── scripts/build_skill_zip.py     Agensi zip builder and linter
+├── skills/iac-guardrails/         Distributable Agent Skill
 ├── stacks/network|cluster|app/    Sample stacks: stack.yaml + local Terraform
 ├── src/iac_deepagent/
 │   ├── cli.py                     Typer CLI
@@ -280,7 +292,7 @@ The suite contains 16 tests:
 │   ├── checkpoint.py              SQLite / Postgres checkpointer factory
 │   ├── store.py                   Run catalog and apply ledger
 │   ├── telemetry.py               OpenTelemetry spans
-│   ├── policy/engine.py           Policy evaluation
+│   ├── policy/                    Engine plus text, JSON, and SARIF reports
 │   ├── agents/                    DeepPlanner and StackAgent
 │   ├── nodes/                     Graph node implementations
 │   └── stacks/                    Registry, simulator, Terraform runner
@@ -289,6 +301,33 @@ The suite contains 16 tests:
 ├── LICENSE
 └── pyproject.toml
 ```
+
+## Agensi skill package
+
+`skills/iac-guardrails/` is a self-contained Agent Skill for the same fail-closed workflow: `plan` → `policy_review` → `human_approval` → `staged_apply` → `verify` → `rollback`.
+
+- `SKILL.md` carries the listing frontmatter, stage instructions, and prompt-injection resistance rules.
+- `scripts/check_iac_policies.py` is a stdlib-only checker under 20 KB. Copy it alone and run it against a directory or plan JSON.
+- `references/policy-catalog.md` and `templates/approval-request.md` document the 14 rules and the human approval checklist.
+
+Build and lint the distributable zip:
+
+```bash
+python scripts/build_skill_zip.py --output dist/iac-guardrails-skill.zip
+```
+
+The linter requires root `SKILL.md` with `name` and `description`, rejects external URLs in `SKILL.md`, forbids binary extensions and vendored environments, and checks that every `scripts/` file stays under 20 KB and uses only the Python standard library.
+
+## LiteLLM CI evaluations
+
+Install the optional extra and run the deterministic mock harness:
+
+```bash
+python -m pip install -e ".[evals]"
+python evals/run_skill_evals.py --mode mock
+```
+
+`--mode mock` uses `litellm.completion(..., mock_response=...)`, needs no provider keys, and checks five scenarios: fail-closed policy block, human approval gate, reverse-order rollback, prompt-injection resistance, and the cost/token budget guardrail. `--mode live --model openai/gpt-4o-mini --max-budget-usd 0.10` runs real completions when provider secrets are set. CI runs mock evals on pushes and pull requests; `workflow_dispatch` can select `live`.
 
 ## Architecture decisions
 

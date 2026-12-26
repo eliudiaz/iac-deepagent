@@ -27,6 +27,8 @@ resource "local_file" "app_manifest" {
     host_network      = false
     bucket_acl        = "private"
     encrypted         = true
+    versioning        = true
+    logging           = true
     tags              = local.tags
   })
 }
