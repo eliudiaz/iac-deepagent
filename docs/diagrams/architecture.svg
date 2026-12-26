@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1380" viewBox="0 0 1760 1380" role="img" aria-labelledby="title desc">
+  <title id="title">iac-deepagent reference architecture</title>
+  <desc id="desc">iac-deepagent reference architecture</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#232F3E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#037F0C"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B42318"/>
+    </marker>
+    <style>
+      .title { font: 700 26px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+      .subtitle { font: 400 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #D5DBDB; }
+      .zone { font: 700 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; letter-spacing: 0.04em; }
+      .card-title { font: 700 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #16191F; }
+      .card-body { font: 400 11.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #545B64; }
+      .small { font: 400 11px "Segoe UI", Helvetica, Arial, sans-serif; fill: #5F6B7A; }
+      .flow { font: 700 11px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+      .legend { font: 400 12px "Segoe UI", Helvetica, Arial, sans-serif; fill: #16191F; }
+      .legend-h { font: 700 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #232F3E; }
+      .num { font: 700 11px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+    </style>
+  </defs>
+  <rect width="1760" height="1380" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1732" height="1352" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="32" y="32" width="1696" height="78" rx="12" fill="#232F3E"/>
+  <text class="title" x="52" y="66">iac-deepagent Reference Architecture</text>
+  <text class="subtitle" x="52" y="90">Policy-gated, human-approved, checkpointed multi-stack IaC control plane</text>
+  <rect x="32" y="128" width="1696" height="168" rx="12" fill="#FFF5F5" stroke="#B42318" stroke-width="1.6"/>
+  <rect x="32" y="128" width="1696" height="32" rx="12" fill="#7A1F1A"/>
+  <rect x="32" y="146" width="1696" height="14" fill="#7A1F1A"/>
+  <text class="zone" x="48" y="149">OPERATOR / CLI BOUNDARY</text>
+  <rect x="52" y="176" width="280" height="100" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="196">Operator</text>
+  <text class="card-body" x="64" y="216">Starts, approves, inspects</text>
+  <text class="card-body" x="64" y="232">or resumes a run by ID</text>
+  <rect x="400" y="176" width="420" height="100" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="412" y="196">CLI  iac-deepagent</text>
+  <text class="card-body" x="412" y="216">run | resume | status | list | demo</text>
+  <text class="card-body" x="412" y="232">Flags: --dry-run --auto-approve</text>
+  <rect x="888" y="176" width="400" height="100" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="900" y="196">DeepAgentRuntime</text>
+  <text class="card-body" x="900" y="216">Creates run_id / thread_id</text>
+  <text class="card-body" x="900" y="232">Opens checkpointer + catalog</text>
+  <rect x="1356" y="176" width="348" height="100" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="1368" y="196">Settings + env</text>
+  <text class="card-body" x="1368" y="216">IAC_DEEPAGENT_HOME / ROOT</text>
+  <text class="card-body" x="1368" y="232">CHECKPOINT_BACKEND, OTLP</text>
+  <line x1="332" y1="226" x2="392" y2="226" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="362" cy="226" r="11" fill="#B42318"/>
+  <text class="num" x="362" y="230" text-anchor="middle">1</text>
+  <line x1="820" y1="226" x2="880" y2="226" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="850" cy="226" r="11" fill="#B42318"/>
+  <text class="num" x="850" y="230" text-anchor="middle">2</text>
+  <rect x="32" y="316" width="1696" height="292" rx="12" fill="#F2F8FD" stroke="#0972D3" stroke-width="1.6"/>
+  <rect x="32" y="316" width="1696" height="32" rx="12" fill="#033160"/>
+  <rect x="32" y="334" width="1696" height="14" fill="#033160"/>
+  <text class="zone" x="48" y="337">LANGGRAPH CONTROL PLANE</text>
+  <rect x="52" y="372" width="236" height="88" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="392">plan</text>
+  <text class="card-body" x="64" y="412">DeepPlanner</text>
+  <text class="card-body" x="64" y="428">DAG + subagents</text>
+  <rect x="328" y="372" width="236" height="88" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="340" y="392">policy_review</text>
+  <text class="card-body" x="340" y="412">PolicyEngine</text>
+  <text class="card-body" x="340" y="428">fail closed</text>
+  <rect x="604" y="372" width="236" height="88" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="616" y="392">human_approval</text>
+  <text class="card-body" x="616" y="412">interrupt()</text>
+  <text class="card-body" x="616" y="428">or --auto-approve</text>
+  <rect x="880" y="372" width="236" height="88" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="892" y="392">staged_apply</text>
+  <text class="card-body" x="892" y="412">network → cluster</text>
+  <text class="card-body" x="892" y="428">→ app + ledger</text>
+  <rect x="1156" y="372" width="236" height="88" rx="8" fill="#F2FCF3" stroke="#037F0C" stroke-width="1.3"/>
+  <text class="card-title" x="1168" y="392">verify</text>
+  <text class="card-body" x="1168" y="412">outputs + deps</text>
+  <text class="card-body" x="1168" y="428">fail → rollback</text>
+  <rect x="1432" y="372" width="236" height="88" rx="8" fill="#FFF5F5" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="1444" y="392">rollback</text>
+  <text class="card-body" x="1444" y="412">reverse destroy</text>
+  <text class="card-body" x="1444" y="428">clear ledger</text>
+  <line x1="288" y1="416" x2="328" y2="416" stroke="#0972D3" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="308" cy="392" r="11" fill="#0972D3"/>
+  <text class="num" x="308" y="396" text-anchor="middle">3</text>
+  <line x1="564" y1="416" x2="604" y2="416" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="584" cy="392" r="11" fill="#B45309"/>
+  <text class="num" x="584" y="396" text-anchor="middle">4</text>
+  <line x1="840" y1="416" x2="880" y2="416" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="860" cy="392" r="11" fill="#B45309"/>
+  <text class="num" x="860" y="396" text-anchor="middle">5</text>
+  <line x1="1116" y1="416" x2="1156" y2="416" stroke="#0972D3" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="1136" cy="392" r="11" fill="#0972D3"/>
+  <text class="num" x="1136" y="396" text-anchor="middle">6</text>
+  <path d="M 1274 460 L 1274 486 L 1550 486 L 1550 460" fill="none" stroke="#B42318" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <circle cx="1412" cy="486" r="11" fill="#B42318"/>
+  <text class="num" x="1412" y="490" text-anchor="middle">7</text>
+  <rect x="52" y="508" width="520" height="80" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="528">Stack subagents</text>
+  <text class="card-body" x="64" y="548">stack-agent:network  ·  stack-agent:cluster  ·  stack-agent:app</text>
+  <text class="card-body" x="64" y="564">Each agent plans, applies, verifies, and rolls back one stack</text>
+  <rect x="596" y="508" width="520" height="80" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="608" y="528">Graph routing</text>
+  <text class="card-body" x="608" y="548">policy fail → END (policy_blocked)</text>
+  <text class="card-body" x="608" y="564">reject → END (rejected)   verify fail → rollback</text>
+  <rect x="1140" y="508" width="564" height="80" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="1152" y="528">Checkpoint contract</text>
+  <text class="card-body" x="1152" y="548">Compile with SqliteSaver; thread_id = run_id</text>
+  <text class="card-body" x="1152" y="564">Resume interrupt with Command(resume=...); crash with invoke(None)</text>
+  <rect x="32" y="628" width="836" height="248" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="32" y="628" width="836" height="32" rx="12" fill="#92400E"/>
+  <rect x="32" y="646" width="836" height="14" fill="#92400E"/>
+  <text class="zone" x="48" y="649">POLICY AND APPROVAL GATE</text>
+  <rect x="52" y="676" width="380" height="176" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="696">PolicyEngine</text>
+  <text class="card-body" x="64" y="716">policies/rules.yaml</text>
+  <text class="card-body" x="64" y="732">CKV_IAC_001 .. CKV_IAC_007</text>
+  <text class="card-body" x="64" y="748">Scans stack.yaml + *.tf</text>
+  <text class="card-body" x="64" y="764">High/critical findings block</text>
+  <text class="card-body" x="64" y="780">Runs before human approval</text>
+  <rect x="456" y="676" width="388" height="176" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="468" y="696">HITL interrupt</text>
+  <text class="card-body" x="468" y="716">Payload: run_id, plan, policy</text>
+  <text class="card-body" x="468" y="732">Process may exit while waiting</text>
+  <text class="card-body" x="468" y="748">resume &lt;run-id&gt; --approve</text>
+  <text class="card-body" x="468" y="764">resume &lt;run-id&gt; --reject</text>
+  <text class="card-body" x="468" y="780">--auto-approve for CI / demo</text>
+  <rect x="892" y="628" width="836" height="248" rx="12" fill="#F2F8FD" stroke="#0972D3" stroke-width="1.6"/>
+  <rect x="892" y="628" width="836" height="32" rx="12" fill="#033160"/>
+  <rect x="892" y="646" width="836" height="14" fill="#033160"/>
+  <text class="zone" x="908" y="649">EXECUTION / SIMULATOR PLANE</text>
+  <rect x="912" y="676" width="388" height="176" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="924" y="696">SimulationRunner  default</text>
+  <text class="card-body" x="924" y="716">No cloud APIs or credentials</text>
+  <text class="card-body" x="924" y="732">Writes JSON under runs/&lt;id&gt;/</text>
+  <text class="card-body" x="924" y="748">--dry-run skips state writes</text>
+  <text class="card-body" x="924" y="764">--crash-after / --fail-verify</text>
+  <text class="card-body" x="924" y="780">Idempotent re-apply from ledger</text>
+  <rect x="1324" y="676" width="380" height="176" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="1336" y="696">Sample stacks + optional IaC</text>
+  <text class="card-body" x="1336" y="716">stacks/network → cluster → app</text>
+  <text class="card-body" x="1336" y="732">stack.yaml + local-provider .tf</text>
+  <text class="card-body" x="1336" y="748">--runner terraform uses tofu/tf</text>
+  <text class="card-body" x="1336" y="764">fixtures/passing and /failing</text>
+  <text class="card-body" x="1336" y="780">kind-style cluster is mocked</text>
+  <rect x="32" y="896" width="836" height="248" rx="12" fill="#F8FAFC" stroke="#545B64" stroke-width="1.6"/>
+  <rect x="32" y="896" width="836" height="32" rx="12" fill="#232F3E"/>
+  <rect x="32" y="914" width="836" height="14" fill="#232F3E"/>
+  <text class="zone" x="48" y="917">DURABLE STATE AND CHECKPOINTS</text>
+  <rect x="52" y="944" width="380" height="176" rx="8" fill="#FFFFFF" stroke="#545B64" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="964">LangGraph checkpoints</text>
+  <text class="card-body" x="64" y="984">.iac-deepagent/checkpoints.sqlite</text>
+  <text class="card-body" x="64" y="1000">SqliteSaver per super-step</text>
+  <text class="card-body" x="64" y="1016">Optional Postgres extra</text>
+  <text class="card-body" x="64" y="1032">IAC_DEEPAGENT_POSTGRES_URI</text>
+  <text class="card-body" x="64" y="1048">thread_id is the public run ID</text>
+  <rect x="456" y="944" width="388" height="176" rx="8" fill="#FFFFFF" stroke="#545B64" stroke-width="1.3"/>
+  <text class="card-title" x="468" y="964">Run catalog + apply ledger</text>
+  <text class="card-body" x="468" y="984">.iac-deepagent/runs.sqlite</text>
+  <text class="card-body" x="468" y="1000">runs + apply_ledger tables</text>
+  <text class="card-body" x="468" y="1016">crash_armed for one-shot crash</text>
+  <text class="card-body" x="468" y="1032">Skip finished stacks on resume</text>
+  <text class="card-body" x="468" y="1048">runs/&lt;id&gt;/plans and /state JSON</text>
+  <rect x="892" y="896" width="836" height="248" rx="12" fill="#F8FAFC" stroke="#545B64" stroke-width="1.6"/>
+  <rect x="892" y="896" width="836" height="32" rx="12" fill="#232F3E"/>
+  <rect x="892" y="914" width="836" height="14" fill="#232F3E"/>
+  <text class="zone" x="908" y="917">AUDIT AND TELEMETRY</text>
+  <rect x="912" y="944" width="388" height="176" rx="8" fill="#FFFFFF" stroke="#545B64" stroke-width="1.3"/>
+  <text class="card-title" x="924" y="964">OpenTelemetry spans</text>
+  <text class="card-body" x="924" y="984">iac.run  iac.graph.*</text>
+  <text class="card-body" x="924" y="1000">iac.planner.plan</text>
+  <text class="card-body" x="924" y="1016">iac.subagent.*  iac.stack.*</text>
+  <text class="card-body" x="924" y="1032">iac.policy.review</text>
+  <text class="card-body" x="924" y="1048">Console default; OTLP if endpoint</text>
+  <rect x="1324" y="944" width="380" height="176" rx="8" fill="#FFFFFF" stroke="#545B64" stroke-width="1.3"/>
+  <text class="card-title" x="1336" y="964">Operator audit surface</text>
+  <text class="card-body" x="1336" y="984">status &lt;run-id&gt;  /  list</text>
+  <text class="card-body" x="1336" y="1000">history[] of completed nodes</text>
+  <text class="card-body" x="1336" y="1016">policy findings + approval</text>
+  <text class="card-body" x="1336" y="1032">verify errors + rollback order</text>
+  <text class="card-body" x="1336" y="1048">--trace / --no-trace</text>
+  <rect x="32" y="1164" width="1696" height="184" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="legend-h" x="52" y="1190">Legend and numbered flows</text>
+  <rect x="52" y="1206" width="18" height="18" rx="3" fill="#7A1F1A"/>
+  <text class="legend" x="78" y="1220">Operator / trust boundary</text>
+  <rect x="280" y="1206" width="18" height="18" rx="3" fill="#033160"/>
+  <text class="legend" x="306" y="1220">Compute / control plane</text>
+  <rect x="520" y="1206" width="18" height="18" rx="3" fill="#92400E"/>
+  <text class="legend" x="546" y="1220">Governance / HITL gate</text>
+  <rect x="760" y="1206" width="18" height="18" rx="3" fill="#037F0C"/>
+  <text class="legend" x="786" y="1220">Verification</text>
+  <rect x="920" y="1206" width="18" height="18" rx="3" fill="#232F3E"/>
+  <text class="legend" x="946" y="1220">Durable state / telemetry</text>
+  <text class="legend" x="52" y="1252">1 Operator invokes CLI    2 CLI constructs DeepAgentRuntime    3 plan builds the staged DAG</text>
+  <text class="legend" x="52" y="1274">4 policy_review fails closed    5 human_approval interrupt or auto-approve    6 staged_apply in dependency order</text>
+  <text class="legend" x="52" y="1296">7 verify failure routes to rollback    Persistence and telemetry attach to every graph node and stack step</text>
+  <text class="small" x="52" y="1324">Solid white canvas for GitHub Light and Dark. All names match modules, files, and CLI commands in this repository.</text>
+</svg>

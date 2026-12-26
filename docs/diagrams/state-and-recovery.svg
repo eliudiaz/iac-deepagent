@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1280" viewBox="0 0 1760 1280" role="img" aria-labelledby="title desc">
+  <title id="title">iac-deepagent execution lifecycle and recovery topology</title>
+  <desc id="desc">iac-deepagent execution lifecycle and recovery topology</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#232F3E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#037F0C"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B42318"/>
+    </marker>
+    <style>
+      .title { font: 700 26px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+      .subtitle { font: 400 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #D5DBDB; }
+      .zone { font: 700 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; letter-spacing: 0.04em; }
+      .card-title { font: 700 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #16191F; }
+      .card-body { font: 400 11.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #545B64; }
+      .small { font: 400 11px "Segoe UI", Helvetica, Arial, sans-serif; fill: #5F6B7A; }
+      .flow { font: 700 11px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+      .legend { font: 400 12px "Segoe UI", Helvetica, Arial, sans-serif; fill: #16191F; }
+      .legend-h { font: 700 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #232F3E; }
+      .num { font: 700 11px "Segoe UI", Helvetica, Arial, sans-serif; fill: #FFFFFF; }
+    </style>
+  </defs>
+  <rect width="1760" height="1280" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1732" height="1252" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="32" y="32" width="1696" height="78" rx="12" fill="#232F3E"/>
+  <text class="title" x="52" y="66">Execution Lifecycle and Recovery Topology</text>
+  <text class="subtitle" x="52" y="90">Happy path, policy/HITL exits, crash resume via SQLite, and deterministic rollback</text>
+  <rect x="32" y="128" width="1696" height="250" rx="12" fill="#F2F8FD" stroke="#0972D3" stroke-width="1.6"/>
+  <rect x="32" y="128" width="1696" height="32" rx="12" fill="#033160"/>
+  <rect x="32" y="146" width="1696" height="14" fill="#033160"/>
+  <text class="zone" x="48" y="149">HAPPY PATH</text>
+  <rect x="52" y="188" width="200" height="88" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="208">START</text>
+  <text class="card-body" x="64" y="228">run / demo</text>
+  <rect x="292" y="188" width="200" height="88" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="304" y="208">plan</text>
+  <text class="card-body" x="304" y="228">status: planned</text>
+  <rect x="532" y="188" width="200" height="88" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="544" y="208">policy_review</text>
+  <text class="card-body" x="544" y="228">status: policy_review</text>
+  <rect x="772" y="188" width="200" height="88" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="784" y="208">human_approval</text>
+  <text class="card-body" x="784" y="228">awaiting_approval</text>
+  <text class="card-body" x="784" y="244">or auto-approve</text>
+  <rect x="1012" y="188" width="200" height="88" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="1024" y="208">staged_apply</text>
+  <text class="card-body" x="1024" y="228">status: applied</text>
+  <rect x="1252" y="188" width="200" height="88" rx="8" fill="#F2FCF3" stroke="#037F0C" stroke-width="1.3"/>
+  <text class="card-title" x="1264" y="208">verify</text>
+  <text class="card-body" x="1264" y="228">status: succeeded</text>
+  <rect x="1492" y="188" width="200" height="88" rx="8" fill="#F2FCF3" stroke="#037F0C" stroke-width="1.3"/>
+  <text class="card-title" x="1504" y="208">END</text>
+  <text class="card-body" x="1504" y="228">terminal success</text>
+  <line x1="252" y1="232" x2="292" y2="232" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="272" cy="208" r="11" fill="#0972D3"/>
+  <text class="num" x="272" y="212" text-anchor="middle">1</text>
+  <line x1="492" y1="232" x2="532" y2="232" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="512" cy="208" r="11" fill="#0972D3"/>
+  <text class="num" x="512" y="212" text-anchor="middle">2</text>
+  <line x1="732" y1="232" x2="772" y2="232" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="752" cy="208" r="11" fill="#0972D3"/>
+  <text class="num" x="752" y="212" text-anchor="middle">3</text>
+  <line x1="972" y1="232" x2="1012" y2="232" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="992" cy="208" r="11" fill="#0972D3"/>
+  <text class="num" x="992" y="212" text-anchor="middle">4</text>
+  <line x1="1212" y1="232" x2="1252" y2="232" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="1232" cy="208" r="11" fill="#0972D3"/>
+  <text class="num" x="1232" y="212" text-anchor="middle">5</text>
+  <line x1="1452" y1="232" x2="1492" y2="232" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <circle cx="1472" cy="208" r="11" fill="#0972D3"/>
+  <text class="num" x="1472" y="212" text-anchor="middle">6</text>
+  <rect x="52" y="284" width="1656" height="72" rx="8" fill="#FFFFFF" stroke="#0972D3" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="304">Checkpoint after each completed node</text>
+  <text class="card-body" x="64" y="324">LangGraph SqliteSaver writes graph channels to .iac-deepagent/checkpoints.sqlite. RunCatalog writes operator status to runs.sqlite. thread_id = run_id.</text>
+  <rect x="32" y="398" width="836" height="360" rx="12" fill="#FFF5F5" stroke="#B42318" stroke-width="1.6"/>
+  <rect x="32" y="398" width="836" height="32" rx="12" fill="#7A1F1A"/>
+  <rect x="32" y="416" width="836" height="14" fill="#7A1F1A"/>
+  <text class="zone" x="48" y="419">FAIL-CLOSED EXITS</text>
+  <rect x="52" y="446" width="380" height="140" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="466">policy_blocked</text>
+  <text class="card-body" x="64" y="486">policy_review finds high/critical</text>
+  <text class="card-body" x="64" y="502">history: plan → policy_review</text>
+  <text class="card-body" x="64" y="518">human_approval never runs</text>
+  <text class="card-body" x="64" y="534">CLI exit code 2</text>
+  <rect x="456" y="446" width="388" height="140" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="468" y="466">rejected</text>
+  <text class="card-body" x="468" y="486">resume &lt;run-id&gt; --reject</text>
+  <text class="card-body" x="468" y="502">history stops at human_approval</text>
+  <text class="card-body" x="468" y="518">No stack apply occurs</text>
+  <text class="card-body" x="468" y="534">CLI exit code 2</text>
+  <rect x="52" y="606" width="792" height="128" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="626">Interrupt wait is not a failure</text>
+  <text class="card-body" x="64" y="646">run without --auto-approve pauses at human_approval and exits 0.</text>
+  <text class="card-body" x="64" y="662">Checkpoint + catalog keep the run durable. A later process resumes by run ID.</text>
+  <text class="card-body" x="64" y="678">resume without --approve/--reject returns awaiting_approval if the interrupt is still pending.</text>
+  <rect x="892" y="398" width="836" height="360" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+  <rect x="892" y="398" width="836" height="32" rx="12" fill="#92400E"/>
+  <rect x="892" y="416" width="836" height="14" fill="#92400E"/>
+  <text class="zone" x="908" y="419">CRASH RECOVERY</text>
+  <rect x="912" y="446" width="796" height="140" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="924" y="466">Crash during staged_apply</text>
+  <text class="card-body" x="924" y="486">--crash-after network raises SimulatedCrash after the ledger records network.</text>
+  <text class="card-body" x="924" y="502">LangGraph re-enters the unfinished node on resume. The apply ledger skips finished stacks.</text>
+  <text class="card-body" x="924" y="518">crash_armed is cleared so the injected crash fires once. Resume: iac-deepagent resume &lt;run-id&gt;</text>
+  <rect x="912" y="606" width="388" height="128" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="924" y="626">Resume interrupt</text>
+  <text class="card-body" x="924" y="646">Same thread_id / run_id</text>
+  <text class="card-body" x="924" y="662">Command(resume={approved})</text>
+  <text class="card-body" x="924" y="678">Node restarts; interrupt returns</text>
+  <rect x="1320" y="606" width="388" height="128" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+  <text class="card-title" x="1332" y="626">Resume crash</text>
+  <text class="card-body" x="1332" y="646">graph.invoke(None, config)</text>
+  <text class="card-body" x="1332" y="662">Retry unfinished staged_apply</text>
+  <text class="card-body" x="1332" y="678">Ledger makes apply idempotent</text>
+  <rect x="32" y="778" width="1696" height="250" rx="12" fill="#F2FCF3" stroke="#037F0C" stroke-width="1.6"/>
+  <rect x="32" y="778" width="1696" height="32" rx="12" fill="#037F0C"/>
+  <rect x="32" y="796" width="1696" height="14" fill="#037F0C"/>
+  <text class="zone" x="48" y="799">VERIFY FAILURE AND DETERMINISTIC ROLLBACK</text>
+  <rect x="52" y="826" width="400" height="176" rx="8" fill="#FFFFFF" stroke="#037F0C" stroke-width="1.3"/>
+  <text class="card-title" x="64" y="846">verify fails</text>
+  <text class="card-body" x="64" y="866">Missing outputs or upstream</text>
+  <text class="card-body" x="64" y="882">State not applied (non dry-run)</text>
+  <text class="card-body" x="64" y="898">--fail-verify app injects error</text>
+  <text class="card-body" x="64" y="914">status becomes failed, then</text>
+  <text class="card-body" x="64" y="930">graph routes to rollback</text>
+  <rect x="492" y="826" width="400" height="176" rx="8" fill="#FFF5F5" stroke="#B42318" stroke-width="1.3"/>
+  <text class="card-title" x="504" y="846">rollback</text>
+  <text class="card-body" x="504" y="866">Destroy applied stacks in reverse</text>
+  <text class="card-body" x="504" y="882">Example: app → cluster → network</text>
+  <text class="card-body" x="504" y="898">Clear apply_ledger rows</text>
+  <text class="card-body" x="504" y="914">Dry-run destroy is a no-op write</text>
+  <text class="card-body" x="504" y="930">history ends with rollback</text>
+  <rect x="932" y="826" width="400" height="176" rx="8" fill="#FFFFFF" stroke="#037F0C" stroke-width="1.3"/>
+  <text class="card-title" x="944" y="846">rolled_back</text>
+  <text class="card-body" x="944" y="866">Terminal catalog status</text>
+  <text class="card-body" x="944" y="882">applied_stacks cleared</text>
+  <text class="card-body" x="944" y="898">Local JSON state removed</text>
+  <text class="card-body" x="944" y="914">resume of terminal runs</text>
+  <text class="card-body" x="944" y="930">returns current status only</text>
+  <rect x="1372" y="826" width="332" height="176" rx="8" fill="#FFFFFF" stroke="#037F0C" stroke-width="1.3"/>
+  <text class="card-title" x="1384" y="846">Blast radius</text>
+  <text class="card-body" x="1384" y="866">Default runner is local JSON</text>
+  <text class="card-body" x="1384" y="882">No cloud credentials required</text>
+  <text class="card-body" x="1384" y="898">Policy blocks before apply</text>
+  <text class="card-body" x="1384" y="914">HITL before mutation</text>
+  <text class="card-body" x="1384" y="930">Rollback is reverse order</text>
+  <line x1="452" y1="914" x2="484" y2="914" stroke="#B42318" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <circle cx="468" cy="898" r="11" fill="#B42318"/>
+  <text class="num" x="468" y="902" text-anchor="middle">8</text>
+  <line x1="892" y1="914" x2="924" y2="914" stroke="#037F0C" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <circle cx="908" cy="898" r="11" fill="#037F0C"/>
+  <text class="num" x="908" y="902" text-anchor="middle">9</text>
+  <rect x="32" y="1048" width="1696" height="200" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text class="legend-h" x="52" y="1076">Numbered lifecycle</text>
+  <text class="legend" x="52" y="1104">1 START → plan    2 plan → policy_review    3 policy pass → human_approval    4 approval → staged_apply</text>
+  <text class="legend" x="52" y="1128">5 staged_apply → verify    6 verify pass → succeeded    7 policy fail / reject end the run without apply</text>
+  <text class="legend" x="52" y="1152">8 verify fail → rollback    9 rollback → rolled_back    Crash resume re-enters staged_apply and skips ledger hits</text>
+  <text class="legend" x="52" y="1176">Terminal statuses that resume will not continue: succeeded, rolled_back, rejected, policy_blocked</text>
+  <text class="small" x="52" y="1212">Statuses shown here are written by runtime.py, graph nodes, and RunCatalog. Unused type literals are omitted.</text>
+</svg>
