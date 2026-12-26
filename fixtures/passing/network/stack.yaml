@@ -1,0 +1,51 @@
+name: network
+description: Private VPC, subnets, and cluster security group for the demo environment.
+depends_on: []
+resources:
+  - type: vpc
+    name: demo
+    cidr: 10.42.0.0/16
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: subnet
+    name: private-a
+    cidr: 10.42.1.0/24
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: subnet
+    name: private-b
+    cidr: 10.42.2.0/24
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: security_group
+    name: cluster
+    ingress:
+      - port: 443
+        cidr: 10.42.0.0/16
+      - port: 22
+        cidr: 10.42.0.0/16
+      - port: 6443
+        cidr: 10.42.0.0/16
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: volume
+    name: flow-logs
+    encrypted: true
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+outputs:
+  vpc_id: vpc-demo
+  vpc_cidr: 10.42.0.0/16
+  private_subnet_ids:
+    - subnet-private-a
+    - subnet-private-b

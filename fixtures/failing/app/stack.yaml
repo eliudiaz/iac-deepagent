@@ -1,0 +1,26 @@
+name: app
+description: Intentionally non-compliant application stack used by policy tests.
+depends_on:
+  - cluster
+resources:
+  - type: deployment
+    name: web
+    image: ghcr.io/example/iac-deepagent-web:0.1.0
+    replicas: 2
+    privileged: true
+    host_network: true
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: bucket
+    name: artifacts
+    encrypted: false
+    acl: public-read
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+outputs:
+  app_url: http://127.0.0.1:8080
+  artifact_bucket: artifacts-demo

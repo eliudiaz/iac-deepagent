@@ -1,0 +1,32 @@
+name: cluster
+description: Intentionally non-compliant cluster stack used by policy tests.
+depends_on:
+  - network
+resources:
+  - type: cluster
+    name: demo
+    version: "1.31"
+    api_access_cidr: 0.0.0.0/0
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: security_group
+    name: api
+    ingress:
+      - port: 6443
+        cidr: 0.0.0.0/0
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: volume
+    name: etcd
+    encrypted: false
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+outputs:
+  cluster_name: demo
+  cluster_endpoint: https://0.0.0.0:6443

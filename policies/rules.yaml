@@ -1,0 +1,35 @@
+# Checkov/OPA-style policy pack for the sample stacks.
+# Rules run against stack.yaml resources and, when present, Terraform files.
+version: 1
+fail_on:
+  - critical
+  - high
+rules:
+  - id: CKV_IAC_001
+    title: SSH must not be open to the world
+    severity: high
+    description: Security group ingress on port 22 cannot use 0.0.0.0/0 or ::/0.
+  - id: CKV_IAC_002
+    title: Required ownership tags
+    severity: high
+    description: Every taggable resource must include owner, environment, and project.
+  - id: CKV_IAC_003
+    title: Encryption at rest
+    severity: high
+    description: Volumes, buckets, and disks must enable encryption.
+  - id: CKV_IAC_004
+    title: No privileged containers
+    severity: critical
+    description: Workloads cannot set privileged=true or hostNetwork=true.
+  - id: CKV_IAC_005
+    title: VPC CIDRs must be private
+    severity: high
+    description: VPC and subnet CIDR blocks must be RFC1918 address space.
+  - id: CKV_IAC_006
+    title: Kubernetes API must not be public
+    severity: critical
+    description: Cluster API ingress cannot be exposed to 0.0.0.0/0.
+  - id: CKV_IAC_007
+    title: Public object storage is forbidden
+    severity: high
+    description: Buckets cannot set acl=public-read or public-read-write.

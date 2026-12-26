@@ -1,0 +1,31 @@
+name: cluster
+description: Local kind-style Kubernetes cluster that depends on the network stack.
+depends_on:
+  - network
+resources:
+  - type: cluster
+    name: demo
+    version: "1.31"
+    api_access_cidr: 10.42.0.0/16
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: node_group
+    name: workers
+    desired_size: 2
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+  - type: volume
+    name: etcd
+    encrypted: true
+    tags:
+      owner: platform
+      environment: demo
+      project: iac-deepagent
+outputs:
+  cluster_name: demo
+  cluster_endpoint: https://127.0.0.1:6443
+  kubeconfig_path: ./.iac-deepagent/kubeconfig

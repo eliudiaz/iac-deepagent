@@ -1,0 +1,38 @@
+# Bytecode and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Local runtime state
+.iac-deepagent/
+*.sqlite
+*.sqlite-journal
+*.db
+
+# Terraform / OpenTofu local artifacts
+**/.terraform/
+**/.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.*
+**/crash.log
+**/.generated/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
